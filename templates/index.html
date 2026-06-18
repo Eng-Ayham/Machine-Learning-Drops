@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+AgeVision AI
+</title>
+
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='style.css') }}">
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>
+🧬 AgeVision AI
+</h1>
+
+
+<p class="subtitle">
+Deep Learning Human Age Group Recognition System
+</p>
+
+
+
+<div class="info-card">
+
+<h3>
+🤖 How it works
+</h3>
+
+<p>
+Upload a face image and the AI model
+will analyze facial features using
+Transfer Learning to predict the age group.
+</p>
+
+</div>
+
+
+
+<form method="POST"
+enctype="multipart/form-data"
+class="upload-box">
+
+
+<input type="file"
+name="image"
+accept="image/*"
+required>
+
+
+<button>
+Analyze Image
+</button>
+
+
+</form>
+
+
+
+{% if image_path %}
+
+<img class="uploaded-image"
+src="{{image_path}}">
+
+{% endif %}
+
+
+
+
+
+{% if prediction %}
+
+
+
+<div class="result">
+
+
+<h2>
+🎯 Prediction Result
+</h2>
+
+
+<h1>
+✓ {{prediction}}
+</h1>
+
+
+<p>
+Confidence:
+{{confidence}} %
+</p>
+
+
+</div>
+
+
+
+
+<h2>
+Age Probabilities
+</h2>
+
+
+<div class="scores">
+
+
+{% for name,value in scores.items() %}
+
+
+<div class="score-box
+{% if name==prediction %}
+selected
+{% endif %}
+">
+
+
+<span>
+{{name}}
+</span>
+
+
+<div class="bar">
+
+
+<div class="fill"
+style="width:{{value}}%">
+</div>
+
+
+</div>
+
+
+<b>
+{{value}} %
+</b>
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+</div>
+
+
+
+<a href="/"
+class="home-btn">
+
+🔄 Try Another Image
+
+</a>
+
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</body>
+
+</html>

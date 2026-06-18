@@ -1,0 +1,7 @@
+os
+torch
+torchvision
+matplotlib
+numpy
+flask
+pillow
